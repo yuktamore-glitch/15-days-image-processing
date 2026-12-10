@@ -75,6 +75,78 @@ def rotate(img: np.ndarray, angle: float) -> np.ndarray:
     return cv2.warpAffine(img, m, (new_w, new_h), borderValue=(40, 40, 40))
 
 
+def save_pixel_zoom(img: np.ndarray, gray: np.ndarray, path: Path, size: int = 8) -> None:
+    """Zoom into a tiny size x size patch and print every pixel's value on it.
+
+    This shows the 'micro detail' of an image: it is just a grid of numbers.
+    """
+    h, w = gray.shape
+    # Pick a patch on the edge of the white circle so values change inside it
+    y0, x0 = h // 2 - size // 2, max(0, int(w * 0.39) - size // 2)
+    patch_gray = gray[y0:y0 + size, x0:x0 + size]
+    patch_rgb = cv2.cvtColor(img[y0:y0 + size, x0:x0 + size], cv2.COLOR_BGR2RGB)
+
+    fig, axes = plt.subplots(1, 3, figsize=(18, 6.2))
+
+    # 1) Where the patch is in the full image
+    full = cv2.cvtColor(img, cv2.COLOR_BGR2RGB).copy()
+    cv2.rectangle(full, (x0 - 2, y0 - 2), (x0 + size + 1, y0 + size + 1), (255, 0, 0), 2)
+    axes[0].imshow(full)
+    axes[0].set_title(f"Full image - red box = {size}x{size} patch at (x={x0}, y={y0})")
+
+    # 2) Color patch with (R, G, B) values
+    axes[1].imshow(patch_rgb, interpolation="nearest")
+    axes[1].set_title("Color patch zoomed - each square is ONE pixel (R, G, B)")
+    for (yy, xx), _ in np.ndenumerate(patch_gray):
+        r, g, b = (int(v) for v in patch_rgb[yy, xx])
+        txt_color = "black" if patch_gray[yy, xx] > 128 else "white"
+        axes[1].text(xx, yy, f"{r}\n{g}\n{b}", ha="center", va="center", fontsize=6.5, color=txt_color)
+
+    # 3) Grayscale patch with single values
+    axes[2].imshow(patch_gray, cmap="gray", vmin=0, vmax=255, interpolation="nearest")
+    axes[2].set_title("Grayscale patch - one number (0-255) per pixel")
+    for (yy, xx), v in np.ndenumerate(patch_gray):
+        axes[2].text(xx, yy, str(int(v)), ha="center", va="center", fontsize=9,
+                     color="black" if v > 128 else "white")
+
+    for ax in axes[1:]:
+        ax.set_xticks(range(size))
+        ax.set_yticks(range(size))
+        ax.set_xlabel("x (column)")
+        ax.set_ylabel("y (row)")
+    fig.suptitle("Micro detail: an image is just a grid of numbers", fontsize=15)
+    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    fig.savefig(path, dpi=110)
+    plt.close(fig)
+
+
+def save_histogram(img: np.ndarray, gray: np.ndarray, path: Path) -> None:
+    """How many pixels have each brightness value (0-255), per channel."""
+    fig, ax = plt.subplots(figsize=(10, 4.5))
+    hists = [cv2.calcHist([img], [i], None, [256], [0, 256]).ravel() for i in range(3)]
+    gray_hist = cv2.calcHist([gray], [0], None, [256], [0, 256]).ravel()
+    for hist, name, color in zip(hists, ["Blue", "Green", "Red"], ["tab:blue", "tab:green", "tab:red"]):
+        ax.plot(hist, color=color, label=name, linewidth=1.3)
+    ax.plot(gray_hist, color="black", linestyle="--", linewidth=1.3, label="Gray")
+    ax.set_xlim(0, 255)
+
+    # Pure black/white shapes make huge spikes at 0 and 255 that flatten everything
+    # else, so cap the y-axis using the middle values and label the spikes instead.
+    middle_max = max(h[1:255].max() for h in hists + [gray_hist])
+    ax.set_ylim(0, middle_max * 1.6)
+    spike = int(gray_hist[255])
+    if spike > middle_max * 1.6:
+        ax.annotate(f"255 spike: {spike:,} px\n(white circle + text)", xy=(254, middle_max * 1.55),
+                    xytext=(190, middle_max * 1.35), arrowprops={"arrowstyle": "->"}, fontsize=9)
+    ax.set_xlabel("Pixel value (0 = dark, 255 = bright)")
+    ax.set_ylabel("Number of pixels")
+    ax.set_title("Pixel value distribution (histogram)")
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(path, dpi=100)
+    plt.close(fig)
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     img = load_image(sys.argv)
@@ -131,8 +203,13 @@ def main() -> None:
     fig.suptitle("Day 01 - Image Basics", fontsize=16)
     fig.tight_layout()
     fig.savefig(OUT / "day01_summary.png", dpi=100)
+    plt.close(fig)
 
-    print(f"\nSaved {len(results) + 1} images to {OUT}")
+    # --- Micro details: pixel-level zoom and histogram ---
+    save_pixel_zoom(img, gray, OUT / "pixel_zoom.png")
+    save_histogram(img, gray, OUT / "histogram.png")
+
+    print(f"\nSaved {len(results) + 3} images to {OUT}")
 
 
 if __name__ == "__main__":
