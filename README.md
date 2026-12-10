@@ -1,0 +1,43 @@
+# 15 Days of Image Processing Challenge
+
+One small, hands-on image processing project every day for 15 days, using **Python, OpenCV, NumPy and Matplotlib**.
+
+## Setup
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate        # Windows  (macOS/Linux: source .venv/bin/activate)
+pip install -r requirements.txt
+```
+
+Each day lives in its own folder. Run a day with:
+
+```bash
+python Day01_Image_Basics/main.py
+```
+
+Outputs are written to each day's `output/` folder.
+
+## Roadmap
+
+| Day | Topic | Project | Status |
+|-----|-------|---------|--------|
+| 01 | Image basics | Load, inspect, convert, resize, crop, rotate, flip & save images | ✅ |
+| 02 | Pixels & color spaces | RGB / HSV / LAB channels, color-based object masking | ⬜ |
+| 03 | Brightness & contrast | Point operations, gamma correction, image negatives | ⬜ |
+| 04 | Histograms | Histogram plotting, equalization, CLAHE | ⬜ |
+| 05 | Thresholding | Global, Otsu & adaptive thresholding — document scanner prep | ⬜ |
+| 06 | Smoothing filters | Mean, Gaussian, median, bilateral — noise removal | ⬜ |
+| 07 | Sharpening & convolution | Write your own 2D convolution, custom kernels | ⬜ |
+| 08 | Edge detection | Sobel, Laplacian, Canny — pencil sketch effect | ⬜ |
+| 09 | Morphology | Erosion, dilation, opening, closing — clean binary masks | ⬜ |
+| 10 | Contours | Find, draw & measure shapes — coin/object counter | ⬜ |
+| 11 | Geometric transforms | Affine & perspective warp — document scanner | ⬜ |
+| 12 | Hough transforms | Line & circle detection — lane lines | ⬜ |
+| 13 | Feature detection | Harris, ORB keypoints & matching | ⬜ |
+| 14 | Image stitching / blending | Panorama or seamless cloning | ⬜ |
+| 15 | Capstone | Face detection / cartoonizer / mini photo editor app | ⬜ |
+
+## Progress log
+
+- **Day 01** — Image basics: reading, inspecting, grayscale, resize, crop, rotate, flip, pixel edits, saving.
