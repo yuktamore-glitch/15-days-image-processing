@@ -13,3 +13,6 @@ Thumbs.db
 
 # Claude local settings
 .claude/settings.local.json
+
+# Book manuscript: private, never push to GitHub
+ImageEnhancementBook/

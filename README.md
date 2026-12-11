@@ -23,7 +23,7 @@ Outputs are written to each day's `output/` folder.
 | Day | Topic | Project | Status |
 |-----|-------|---------|--------|
 | 01 | Image basics | Load, inspect, convert, resize, crop, rotate, flip & save images | ✅ |
-| 02 | Pixels & color spaces | RGB / HSV / LAB channels, color-based object masking | ⬜ |
+| 02 | Pixels & color spaces | RGB / HSV / LAB channels, color-based object masking | ✅ |
 | 03 | Brightness & contrast | Point operations, gamma correction, image negatives | ⬜ |
 | 04 | Histograms | Histogram plotting, equalization, CLAHE | ⬜ |
 | 05 | Thresholding | Global, Otsu & adaptive thresholding — document scanner prep | ⬜ |
@@ -41,3 +41,4 @@ Outputs are written to each day's `output/` folder.
 ## Progress log
 
 - **Day 01** — Image basics: reading, inspecting, grayscale, resize, crop, rotate, flip, pixel edits, saving.
+- **Day 02**: Pixels & color spaces: HSV/LAB channels, NumPy HSV from scratch, and a hue mask that finds red objects even in shadow.
