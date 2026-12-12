@@ -24,7 +24,7 @@ Outputs are written to each day's `output/` folder.
 |-----|-------|---------|--------|
 | 01 | Image basics | Load, inspect, convert, resize, crop, rotate, flip & save images | ✅ |
 | 02 | Pixels & color spaces | RGB / HSV / LAB channels, color-based object masking | ✅ |
-| 03 | Brightness & contrast | Point operations, gamma correction, image negatives | ⬜ |
+| 03 | Brightness & contrast | Point operations, gamma correction, image negatives | ✅ |
 | 04 | Histograms | Histogram plotting, equalization, CLAHE | ⬜ |
 | 05 | Thresholding | Global, Otsu & adaptive thresholding — document scanner prep | ⬜ |
 | 06 | Smoothing filters | Mean, Gaussian, median, bilateral — noise removal | ⬜ |
@@ -42,3 +42,4 @@ Outputs are written to each day's `output/` folder.
 
 - **Day 01** — Image basics: reading, inspecting, grayscale, resize, crop, rotate, flip, pixel edits, saving.
 - **Day 02**: Pixels & color spaces: HSV/LAB channels, NumPy HSV from scratch, and a hue mask that finds red objects even in shadow.
+- **Day 03**: Brightness & contrast: brightness, contrast, min-max stretching and gamma LUTs (all re-built in NumPy), plus the uint8 overflow trap (NumPy wraps, OpenCV clips).
