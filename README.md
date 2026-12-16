@@ -27,7 +27,7 @@ Outputs are written to each day's `output/` folder.
 | 03 | Brightness & contrast | Point operations, gamma correction, image negatives | ✅ |
 | 04 | Histograms | Histogram plotting, equalization, CLAHE | ✅ |
 | 05 | Thresholding | Global, Otsu & adaptive thresholding — document scanner prep | ✅ |
-| 06 | Smoothing filters | Mean, Gaussian, median, bilateral — noise removal | ⬜ |
+| 06 | Smoothing filters | Mean, Gaussian, median, bilateral — noise removal | ✅ |
 | 07 | Sharpening & convolution | Write your own 2D convolution, custom kernels | ⬜ |
 | 08 | Edge detection | Sobel, Laplacian, Canny — pencil sketch effect | ⬜ |
 | 09 | Morphology | Erosion, dilation, opening, closing — clean binary masks | ⬜ |
@@ -45,3 +45,4 @@ Outputs are written to each day's `output/` folder.
 - **Day 03**: Brightness & contrast: brightness, contrast, min-max stretching and gamma LUTs (all re-built in NumPy), plus the uint8 overflow trap (NumPy wraps, OpenCV clips).
 - **Day 04**: Histograms: histogram + CDF, equalization re-built in NumPy (identical to OpenCV), CLAHE clip limits vs noise, and color-safe equalization on Y / L only.
 - **Day 05**: Thresholding: global vs Otsu vs adaptive on a shadowed invoice (18.9 % / 37.3 % / 0.2 % pixels wrong), Otsu and adaptive-mean re-built in NumPy (identical to OpenCV), and a tiny pre-blur that removes 587 of 591 noise specks.
+- **Day 06**: Smoothing filters: mean, Gaussian, median and bilateral on Gaussian vs salt & pepper noise (median wins salt & pepper at 32.3 dB, bilateral wins Gaussian noise at 32.3 dB and keeps edges sharp), with mean, median and one bilateral pixel re-built in NumPy (identical to OpenCV).
