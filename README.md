@@ -30,7 +30,7 @@ Outputs are written to each day's `output/` folder.
 | 06 | Smoothing filters | Mean, Gaussian, median, bilateral — noise removal | ✅ |
 | 07 | Sharpening & convolution | Write your own 2D convolution, custom kernels | ✅ |
 | 08 | Edge detection | Sobel, Laplacian, Canny — pencil sketch effect | ✅ |
-| 09 | Morphology | Erosion, dilation, opening, closing — clean binary masks | ⬜ |
+| 09 | Morphology | Erosion, dilation, opening, closing — clean binary masks | ✅ |
 | 10 | Contours | Find, draw & measure shapes — coin/object counter | ⬜ |
 | 11 | Geometric transforms | Affine & perspective warp — document scanner | ⬜ |
 | 12 | Hough transforms | Line & circle detection — lane lines | ⬜ |
@@ -48,3 +48,4 @@ Outputs are written to each day's `output/` folder.
 - **Day 06**: Smoothing filters: mean, Gaussian, median and bilateral on Gaussian vs salt & pepper noise (median wins salt & pepper at 32.3 dB, bilateral wins Gaussian noise at 32.3 dB and keeps edges sharp), with mean, median and one bilateral pixel re-built in NumPy (identical to OpenCV).
 - **Day 07**: Sharpening & convolution: 2D convolution written from scratch in NumPy (identical to cv2.filter2D), correlation vs convolution shown with an impulse, 7 custom kernels, and unsharp masking that lifts a blurry image from 27.59 to 31.29 dB (with visible halos at amount 3.0).
 - **Day 08**: Edge detection: Sobel (re-built in NumPy, identical to cv2.Sobel), gradient magnitude and direction, Laplacian noise blow-up (std 1.44 blurred vs 17.77 noisy), Canny at three thresholds (only the low one finds the faint square), pixel-level Canny thinning, and a pencil sketch effect.
+- **Day 09**: Morphology: erosion and dilation re-built in NumPy as min / max filters (identical to OpenCV), opening + closing that cut a noisy mask from 1,256 to 33 wrong pixels and 258 to the true 11 objects, top-hat / black-hat / gradient, and a 7x7 opening that separates two touching circles.
