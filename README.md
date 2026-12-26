@@ -34,7 +34,7 @@ Outputs are written to each day's `output/` folder.
 | 10 | Contours | Find, draw & measure shapes — coin/object counter | ✅ |
 | 11 | Geometric transforms | Affine & perspective warp — document scanner | ✅ |
 | 12 | Hough transforms | Line & circle detection — lane lines | ✅ |
-| 13 | Feature detection | Harris, ORB keypoints & matching | ⬜ |
+| 13 | Feature detection | Harris, ORB keypoints & matching | ✅ |
 | 14 | Image stitching / blending | Panorama or seamless cloning | ⬜ |
 | 15 | Capstone | Face detection / cartoonizer / mini photo editor app | ⬜ |
 
@@ -52,3 +52,4 @@ Outputs are written to each day's `output/` folder.
 - **Day 10**: Contours: RETR_EXTERNAL vs RETR_TREE (17 vs 19 contours, holes found via the hierarchy), an area filter that drops 5 dust specks, area / perimeter / centroid re-built in NumPy (identical to OpenCV), shape labels with approxPolyDP, and a coin counter that finds 8 coins = 36 Rs.
 - **Day 11**: Geometric transforms: translation, rotation, shear and 3-point affine warps, affine vs perspective on a grid (parallel lines stay parallel only with affine), nearest vs bilinear at pixel level, and a document scanner that finds the page corners within 1 px and flattens it (95.4 % agreement with the true page), with getPerspectiveTransform and warpPerspective re-built in NumPy (99.99 % identical).
 - **Day 12**: Hough transforms: a line vote table re-built in NumPy (within 1 vote of OpenCV), HoughLines vs HoughLinesP, a region of interest that cuts 30 lines to 12, a lane detector within 2.3 px of the true lanes, and HoughCircles that finds all 7 coins and ignores a square.
+- **Day 13**: Feature detection: Harris corners and Hamming matching re-built in NumPy (matching OpenCV), ORB keypoints with 256-bit descriptors, a ratio test that lifts correct matches from 68.2 % to 96.9 %, and RANSAC that finds a rotated poster in a cluttered scene within 1.83 px on average.
