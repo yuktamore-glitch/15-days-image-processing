@@ -35,7 +35,7 @@ Outputs are written to each day's `output/` folder.
 | 11 | Geometric transforms | Affine & perspective warp — document scanner | ✅ |
 | 12 | Hough transforms | Line & circle detection — lane lines | ✅ |
 | 13 | Feature detection | Harris, ORB keypoints & matching | ✅ |
-| 14 | Image stitching / blending | Panorama or seamless cloning | ⬜ |
+| 14 | Image stitching / blending | Panorama or seamless cloning | ✅ |
 | 15 | Capstone | Face detection / cartoonizer / mini photo editor app | ⬜ |
 
 ## Progress log
@@ -53,3 +53,4 @@ Outputs are written to each day's `output/` folder.
 - **Day 11**: Geometric transforms: translation, rotation, shear and 3-point affine warps, affine vs perspective on a grid (parallel lines stay parallel only with affine), nearest vs bilinear at pixel level, and a document scanner that finds the page corners within 1 px and flattens it (95.4 % agreement with the true page), with getPerspectiveTransform and warpPerspective re-built in NumPy (99.99 % identical).
 - **Day 12**: Hough transforms: a line vote table re-built in NumPy (within 1 vote of OpenCV), HoughLines vs HoughLinesP, a region of interest that cuts 30 lines to 12, a lane detector within 2.3 px of the true lanes, and HoughCircles that finds all 7 coins and ignores a square.
 - **Day 13**: Feature detection: Harris corners and Hamming matching re-built in NumPy (matching OpenCV), ORB keypoints with 256-bit descriptors, a ratio test that lifts correct matches from 68.2 % to 96.9 %, and RANSAC that finds a rotated poster in a cluttered scene within 1.83 px on average.
+- **Day 14**: Image stitching / blending: two overlapping photos joined into a panorama with SIFT + RANSAC (1.85 px mean corner error), gain + feather blending that cuts the seam jump from 32.44 to 1.86 gray levels (feather re-built in NumPy, identical to OpenCV), multi-band blending with Laplacian pyramids, and a balloon pasted into the sky with seamless cloning (Poisson solver re-built in NumPy).
